@@ -28,12 +28,6 @@ AuraMind AI is a visually stunning, client-side FAQ chatbot that performs semant
 
 ---
 
-Screenshots
-
-![AuraMind AI Screenshot](screenshot.png)
-
----
-
 🚀 How to Run
 1. Clone or download this repository.
 2. Open `index.html` directly in any web browser, **OR**
