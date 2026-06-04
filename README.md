@@ -10,7 +10,8 @@ Developed By
 
 ---
 
- Features
+
+🔗Features
 - **Client-Side NLP Pipeline**: Implements tokenization, contraction expansion, stopword filtering, stemming, TF-IDF vectorization, and Cosine Similarity in pure JavaScript.
 - **2-Column Layout**: A clean sidebar for selecting active product domains (AuraStore, Nebula Cloud, Lumina Home) and an interactive chat window for conversations.
 - **Dynamic Learning**: Users can add new custom Q&A pairs on-the-fly using the "Teach the Bot" panel, which updates the search index instantly and persists data using `localStorage`.
@@ -32,7 +33,6 @@ Interface Preview
 ---
 
 🚀 How to Run
-Since AuraMind AI is built purely with vanilla frontend web technologies, setting it up is incredibly easy:
 1. Clone or download this repository.
 2. Open `index.html` directly in any web browser, **OR**
 3. Spin up a local server to avoid browser cache issues:
@@ -48,7 +48,7 @@ Since AuraMind AI is built purely with vanilla frontend web technologies, settin
 
 ---
 
-Learning Outcome
+🔗Learning Outcome
 - **Custom NLP in Frontend**: Gained deep hands-on experience implementing standard text processing algorithms (tokenization, stopword lists, and suffix-stripping stemmers) directly in vanilla JavaScript without heavy third-party packages.
 - **Vector Space Representation**: Developed mathematical understanding of TF-IDF weighting and Cosine Similarity equations to measure angular distance between search vectors.
 - **State Management & Persistence**: Implemented synchronization between dynamic user configurations, dynamic NLP database changes, and persistent local storage states.
