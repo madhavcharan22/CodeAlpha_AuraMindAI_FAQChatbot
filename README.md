@@ -6,17 +6,16 @@ AuraMind AI is a visually stunning, premium-grade, client-side FAQ chatbot that 
 
 ---
 
-## ✨ Features
+## Features
 
-- **🧠 Custom NLP Engine**: Implements tokenization, contraction expansion, stopword removal, suffix-stripping stemming, TF-IDF vectorization, and Cosine Similarity directly in Javascript.
-- **🎨 Glassmorphic Theme**: A modern, responsive, premium dark-mode interface utilizing smooth CSS transitions, glowing background gradients, and micro-animations.
-- **📁 Multi-Domain Databases**: Instantly browse, toggle, and search FAQs across three distinct domains:
-  - **🛍️ AuraStore** (E-Commerce & Retail Support)
-  - **☁️ Nebula Cloud** (Tech & SaaS API Support)
-  - **🏠 Lumina Home** (Smart Home & IoT Device Guides)
-- **⚡ Interactive Matching Insights**: Displays real-time matching statistics, including **Cosine Similarity scores**, matching stemmed terms, and TF-IDF weights via collapsible debug details inline.
-- **💡 Custom FAQ Training**: Teach the chatbot new questions and answers on-the-fly using the built-in drawer; the updated FAQ database is indexed automatically and persists across reloads via `localStorage`.
-- **🔍 Intelligent Inputs**: Features real-time query autocomplete suggestions and pre-populated clickable chips to guide users to answers instantly.
+Custom NLP Engine**: Implements tokenization, contraction expansion, stopword removal, suffix-stripping stemming, TF-IDF vectorization, and Cosine Similarity directly in Javascript.Glassmorphic Theme**: A modern, responsive, premium dark-mode interface utilizing smooth CSS transitions, glowing background gradients, and micro-animations.
+Multi-Domain Databases**: Instantly browse, toggle, and search FAQs across three distinct domains:
+AuraStore** (E-Commerce & Retail Support)
+Nebula Cloud** (Tech & SaaS API Support)
+Lumina Home** (Smart Home & IoT Device Guides)
+Interactive Matching Insights**: Displays real-time matching statistics, including **Cosine Similarity scores**, matching stemmed terms, and TF-IDF weights via collapsible debug details inline.
+Custom FAQ Training**: Teach the chatbot new questions and answers on-the-fly using the built-in drawer; the updated FAQ database is indexed automatically and persists across reloads via `localStorage`.
+Intelligent Inputs**: Features real-time query autocomplete suggestions and pre-populated clickable chips to guide users to answers instantly.
 
 ---
 
@@ -91,7 +90,3 @@ Once running, navigate to `http://localhost:8000` or `http://localhost:3000` in 
 
 ---
 
-## 🔮 Usage Tips
-- Try asking questions that use different phrasing from the preloaded list (e.g., type *"where is my package"* instead of *"how can I track my order"*). See how the stemmer and vectorizer successfully map them.
-- Click **"🔍 Match Details"** on any bot response bubble to see a breakdown of the cosine similarity calculation, matched terms, and tf-idf calculations.
-- Use the **"Teach the Chatbot"** drawer to add custom entries. Once added, test them instantly in the chat box!
