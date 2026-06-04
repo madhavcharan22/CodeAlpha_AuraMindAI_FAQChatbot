@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMind AI — Simple & Beautiful FAQ Chatbot</title>
+    <meta name="description" content="An elegant semantic FAQ chatbot utilizing client-side NLP tokenization, stemming, and TF-IDF Cosine Similarity.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Blur Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>AuraMind <span class="accent-text">AI</span></h1>
+                    <p>Semantic FAQ Assistant</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-indigo">NLP Engine Enabled</span>
+                <span class="badge badge-purple">TF-IDF Vector Matching</span>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT (2 COLUMNS) -->
+        <main class="app-layout">
+            
+            <!-- LEFT PANEL: SIDEBAR (KNOWLEDGE BASE) -->
+            <section class="panel-card panel-left" aria-label="Knowledge Hub">
+                <div class="panel-header">
+                    <h2>Knowledge Hub</h2>
+                    <p>Select a product and browse questions.</p>
+                </div>
+
+                <!-- Topic Selector -->
+                <div class="topic-selector-container">
+                    <h3>Select Active Product</h3>
+                    <div class="topic-options" id="topicOptions">
+                        <!-- Categories loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Active FAQs List -->
+                <div class="faq-list-container">
+                    <div class="faq-list-header">
+                        <h3>Available FAQs</h3>
+                        <span class="faq-count" id="faqCount">0 questions</span>
+                    </div>
+                    <div class="faq-list" id="faqList">
+                        <!-- FAQs loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Collapsible Custom FAQ Editor -->
+                <div class="teach-bot-drawer" id="teachBotDrawer">
+                    <div class="drawer-header" id="drawerHeader">
+                        <span>💡 Teach the Chatbot</span>
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="drawer-content" id="drawerContent">
+                        <form id="addFaqForm" class="add-faq-form">
+                            <div class="form-group">
+                                <label for="newQuestion">Question</label>
+                                <input type="text" id="newQuestion" placeholder="e.g. Do you accept PayPal?" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="newAnswer">Answer</label>
+                                <textarea id="newAnswer" rows="2" placeholder="e.g. Yes, we support PayPal..." required></textarea>
+                            </div>
+                            <button type="submit" id="addFaqBtn" class="btn btn-primary">
+                                <span>Add to Database</span>
+                                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: INTERACTIVE CHAT INTERFACE -->
+            <section class="panel-card panel-center" aria-label="Chatbot Interface">
+                <div class="chat-header">
+                    <div class="bot-info">
+                        <div class="bot-avatar">
+                            <span>🤖</span>
+                            <span class="status-indicator"></span>
+                        </div>
+                        <div>
+                            <h2 id="chatBotName">AuraMind AI</h2>
+                            <p id="chatBotStatus">Ready to help • E-Commerce Support</p>
+                        </div>
+                    </div>
+                    <button class="btn-clear" id="clearChatBtn" title="Clear Chat History">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Message Window -->
+                <div class="chat-messages-container" id="chatMessages">
+                    <!-- Messages populated dynamically -->
+                </div>
+
+                <!-- Chat Bottom Controls -->
+                <div class="chat-controls">
+                    <!-- Suggested chips -->
+                    <div class="suggestion-chips-container" id="suggestionChips">
+                        <!-- Chips loaded dynamically -->
+                    </div>
+
+                    <!-- Input Form -->
+                    <form id="chatForm" class="chat-input-form">
+                        <div class="input-wrapper">
+                            <input type="text" id="chatInput" placeholder="Type your question here (e.g. 'how to track order')..." required autocomplete="off">
+                            <div class="autocomplete-suggestions" id="autocompleteSuggestions"></div>
+                        </div>
+                        <button type="submit" id="sendBtn" class="btn btn-send" aria-label="Send message">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="nlp.js"></script>
+    <script src="faqs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
