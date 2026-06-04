@@ -1,95 +1,57 @@
-# 🤖 AuraMind AI — Semantic FAQ Chatbot
+# AuraMind AI — FAQ Chatbot
 
-AuraMind AI is a visually stunning, premium-grade, client-side FAQ chatbot that performs natural language semantic matching entirely in the browser. Using standard client-side Natural Language Processing (NLP) techniques (without external APIs, Python, or heavy backend libraries), it processes user questions and matches them with stored FAQs in real time.
-
-![AuraMind AI Interface](screenshot.png)
-
----
-
-## Features
-
-#Custom NLP Engine: Implements tokenization, contraction expansion, stopword removal, suffix-stripping stemming, TF-IDF vectorization, and Cosine Similarity
-
-#directly in Javascript.Glassmorphic Theme: A modern, responsive, premium dark-mode interface utilizing smooth CSS transitions, glowing background gradients, and micro-animations.
-
-#Multi-Domain Databases**: Instantly browse, toggle, and search FAQs across three distinct domains:
-AuraStore** (E-Commerce & Retail Support)
-Nebula Cloud** (Tech & SaaS API Support)
-Lumina Home** (Smart Home & IoT Device Guides)
-Interactive Matching Insights**: Displays real-time matching statistics, including **Cosine Similarity scores**, matching stemmed terms, and TF-IDF weights via collapsible debug details inline.
-Custom FAQ Training**: Teach the chatbot new questions and answers on-the-fly using the built-in drawer; the updated FAQ database is indexed automatically and persists across reloads via `localStorage`.
-Intelligent Inputs**: Features real-time query autocomplete suggestions and pre-populated clickable chips to guide users to answers instantly.
+## 📋 Introduction
+AuraMind AI is a visually stunning, client-side FAQ chatbot that performs semantic matching entirely in the browser using custom-built Natural Language Processing (NLP) techniques. It matches user queries against multiple knowledge domains (E-Commerce, Cloud SaaS, IoT Smart Home) with zero external API dependencies.
 
 ---
 
-## 🛠️ The NLP Engine Pipeline
-
-AuraMind AI performs matching through a robust, step-by-step text preprocessing and vectorization pipeline:
-
-```mermaid
-graph TD
-    A[User Query] --> B[Contraction Expansion]
-    B --> C[Tokenization & Cleaning]
-    C --> D[Stopword Filtering]
-    D --> E[Porter-like Stemming]
-    E --> F[TF-IDF Vectorization]
-    F --> G[Cosine Similarity Comparison]
-    G --> H{Similarity >= 0.15?}
-    H -- Yes --> I[Display Best Match + Insights]
-    H -- No --> J[Suggest Relevant Alternative FAQs]
-```
-
-### 1. Preprocessing (`nlp.js`)
-- **Contraction Expansion**: Expands shorthand words (e.g., `don't` $\rightarrow$ `do not`, `it's` $\rightarrow$ `it is`).
-- **Tokenization & Normalization**: Strips punctuation, filters empty strings, and converts text to lowercase.
-- **Stopword Removal**: Removes ~150 common English filler words (e.g., `the`, `is`, `at`, `which`) to focus on key semantic terms.
-- **Suffix Stemming**: Standardizes terms to their word roots (e.g., `shipped`, `shipping`, and `ships` all stem to `ship`).
-
-### 2. Weighting & Matching
-- **TF-IDF**: Computes term weights by balancing **Term Frequency (TF)** in the active query against **Inverse Document Frequency (IDF)** across all FAQ documents in the selected category.
-- **Cosine Similarity**: Measures the cosine of the angle between the query vector and each FAQ vector in multidimensional space:
-  $$\text{Similarity}(\mathbf{A}, \mathbf{B}) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|}$$
-- **Fallback Logic**: If the highest match score is below `0.15`, the bot gracefully triggers fallback mode, suggesting the closest matching questions.
+## 👨‍💻 Developed By
+**CHELIKANI MADHAV CHARAN**
+- 🔗 **LinkedIn**: [www.linkedin.com/in/madhav-charan-chelikani-339a44323](http://www.linkedin.com/in/madhav-charan-chelikani-339a44323)
+- 🖥️ **GitHub**: [https://github.com/madhavcharan22](https://github.com/madhavcharan22)
 
 ---
 
-## 📂 Project Structure
-
-The project has zero external dependencies and is structured cleanly:
-
-```text
-faq-chatbot/
-├── index.html       # Structural layout: Sidebar with Knowledge Hub & Chat panel
-├── style.css        # Premium styling, glassmorphism, responsive grids, variables
-├── nlp.js           # Client-side NLP algorithms (preprocess, stem, TF-IDF, similarity)
-├── faqs.js          # Core preloaded FAQ questions, answers, and icons for each category
-├── app.js           # Application controller (DOM bindings, typing simulation, state management)
-├── screenshot.png   # Application preview mockup
-└── README.md        # Technical project documentation
-```
+## ✨ Features
+- **Client-Side NLP Pipeline**: Implements tokenization, contraction expansion, stopword filtering, stemming, TF-IDF vectorization, and Cosine Similarity in pure JavaScript.
+- **2-Column Layout**: A clean sidebar for selecting active product domains (AuraStore, Nebula Cloud, Lumina Home) and an interactive chat window for conversations.
+- **Dynamic Learning**: Users can add new custom Q&A pairs on-the-fly using the "Teach the Bot" panel, which updates the search index instantly and persists data using `localStorage`.
+- **Inline Match Insights**: Toggle "🔍 Match Details" on any response bubble to view Cosine Similarity scores and overlapping keyword stems.
+- **Smart Suggestions & Autocomplete**: Autocomplete tray suggesting relevant queries as you type, and quick clickable chips to guide conversations.
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Tech Stack
+- **Structure**: Semantic HTML5
+- **Style**: Custom Vanilla CSS (with glassmorphism, responsive grid layout, and smooth animations)
+- **Engine**: Pure Vanilla JavaScript (Client-side scripts for NLP, UI binding, and state management)
 
+---
+
+## 📸 Interface Preview
+![AuraMind AI Screenshot](screenshot.png)
+
+---
+
+## 🚀 How to Run
 Since AuraMind AI is built purely with vanilla frontend web technologies, setting it up is incredibly easy:
-
-### Method 1: Double-Click (Simple)
-Simply navigate into the directory and double-click **`index.html`** to run the app directly in any modern web browser.
-
-### Method 2: Local Development Server
-To run a local server (recommended for optimal performance and file handling):
-
-- **Python 3**:
-  ```bash
-  python -m http.server 8000
-  ```
-- **NodeJS/npm**:
-  ```bash
-  npx serve
-  ```
-
-Once running, navigate to `http://localhost:8000` or `http://localhost:3000` in your web browser.
+1. Clone or download this repository.
+2. Open `index.html` directly in any web browser, **OR**
+3. Spin up a local server to avoid browser cache issues:
+   - Using Python: 
+     ```bash
+     python -m http.server 8000
+     ```
+   - Using NodeJS/npm: 
+     ```bash
+     npx serve
+     ```
+4. Open `http://localhost:8000` or `http://localhost:3000` in your web browser.
 
 ---
 
+## 🎓 Learning Outcome
+- **Custom NLP in Frontend**: Gained deep hands-on experience implementing standard text processing algorithms (tokenization, stopword lists, and suffix-stripping stemmers) directly in vanilla JavaScript without heavy third-party packages.
+- **Vector Space Representation**: Developed mathematical understanding of TF-IDF weighting and Cosine Similarity equations to measure angular distance between search vectors.
+- **State Management & Persistence**: Implemented synchronization between dynamic user configurations, dynamic NLP database changes, and persistent local storage states.
+- **Premium UI/UX Design**: Created responsive layouts utilizing CSS custom properties, backdrop filters, and CSS transitions to provide high-end interactive interfaces.
