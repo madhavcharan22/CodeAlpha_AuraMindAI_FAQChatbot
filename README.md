@@ -8,8 +8,8 @@ AuraMind AI is a visually stunning, premium-grade, client-side FAQ chatbot that 
 
 ## Features
 
-Custom NLP Engine**: Implements tokenization, contraction expansion, stopword removal, suffix-stripping stemming, TF-IDF vectorization, and Cosine Similarity directly in Javascript.Glassmorphic Theme**: A modern, responsive, premium dark-mode interface utilizing smooth CSS transitions, glowing background gradients, and micro-animations.
-Multi-Domain Databases**: Instantly browse, toggle, and search FAQs across three distinct domains:
+#Custom NLP Engine: Implements tokenization, contraction expansion, stopword removal, suffix-stripping stemming, TF-IDF vectorization, and Cosine Similarity #directly in Javascript.Glassmorphic Theme**: A modern, responsive, premium dark-mode interface utilizing smooth CSS transitions, glowing background gradients, and micro-animations.
+#Multi-Domain Databases**: Instantly browse, toggle, and search FAQs across three distinct domains:
 AuraStore** (E-Commerce & Retail Support)
 Nebula Cloud** (Tech & SaaS API Support)
 Lumina Home** (Smart Home & IoT Device Guides)
