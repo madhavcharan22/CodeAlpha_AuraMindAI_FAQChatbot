@@ -5,7 +5,7 @@ AuraMind AI is a visually stunning, client-side FAQ chatbot that performs semant
 
 🔗Developed By
 
-** CHELIKANI MADHAV CHARAN**
+   CHELIKANI MADHAV CHARAN
 - 🔗 **LinkedIn**: [www.linkedin.com/in/madhav-charan-chelikani-339a44323](http://www.linkedin.com/in/madhav-charan-chelikani-339a44323)
 - 🖥️ **GitHub**: [https://github.com/madhavcharan22](https://github.com/madhavcharan22)
 
