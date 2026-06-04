@@ -3,7 +3,8 @@ AuraMind AI is a visually stunning, client-side FAQ chatbot that performs semant
 
 ---
 
-Developed By
+🔗Developed By
+
 **CHELIKANI MADHAV CHARAN**
 - 🔗 **LinkedIn**: [www.linkedin.com/in/madhav-charan-chelikani-339a44323](http://www.linkedin.com/in/madhav-charan-chelikani-339a44323)
 - 🖥️ **GitHub**: [https://github.com/madhavcharan22](https://github.com/madhavcharan22)
@@ -15,7 +16,7 @@ Developed By
 - **Client-Side NLP Pipeline**: Implements tokenization, contraction expansion, stopword filtering, stemming, TF-IDF vectorization, and Cosine Similarity in pure JavaScript.
 - **2-Column Layout**: A clean sidebar for selecting active product domains (AuraStore, Nebula Cloud, Lumina Home) and an interactive chat window for conversations.
 - **Dynamic Learning**: Users can add new custom Q&A pairs on-the-fly using the "Teach the Bot" panel, which updates the search index instantly and persists data using `localStorage`.
-- **Inline Match Insights**: Toggle "🔍 Match Details" on any response bubble to view Cosine Similarity scores and overlapping keyword stems.
+- **Inline Match Insights**: Toggle " Match Details" on any response bubble to view Cosine Similarity scores and overlapping keyword stems.
 - **Smart Suggestions & Autocomplete**: Autocomplete tray suggesting relevant queries as you type, and quick clickable chips to guide conversations.
 
 ---
@@ -27,7 +28,8 @@ Developed By
 
 ---
 
-Interface Preview
+Screenshots
+
 ![AuraMind AI Screenshot](screenshot.png)
 
 ---
